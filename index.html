@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Team — Déméter Alapítvány Prezentáció</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+
+const CHAPTERS = [
+  { id:"welcome", title:"Üdvözöljük", icon:"✦" },
+  { id:"chat", title:"Chat + Projektek", icon:"💬" },
+  { id:"artifacts", title:"Elkészült anyagok", icon:"✨" },
+  { id:"cowork", title:"Cowork", icon:"⚡" },
+  { id:"connectors", title:"Csatlakozók", icon:"🔗" },
+  { id:"search", title:"Keresés", icon:"🔍" },
+  { id:"teams", title:"Csapatok", icon:"🏛" },
+  { id:"plugins", title:"Pluginek", icon:"🧩" },
+  { id:"outreach", title:"Outreach", icon:"🏢" },
+  { id:"privacy", title:"Székek", icon:"🔒" },
+  { id:"cta", title:"Kezdjük", icon:"🚀" },
+];
+
+function useTyping(text,on,speed=30){const[d,setD]=React.useState("");const[done,setDone]=React.useState(false);React.useEffect(()=>{if(!on){setD("");setDone(false);return;}let i=0;setD("");setDone(false);const iv=setInterval(()=>{i++;setD(text.slice(0,i));if(i>=text.length){clearInterval(iv);setDone(true);}},speed);return()=>clearInterval(iv);},[text,on,speed]);return{d,done};}
+const Cursor=()=><span style={{display:"inline-block",width:"2px",height:"1em",background:"#C47D5A",marginLeft:"2px",animation:"blink .8s infinite"}}/>;
+
+// ═══ WELCOME ═══
+function WelcomeSlide({active}){const[s,setS]=React.useState(false);React.useEffect(()=>{if(active)setTimeout(()=>setS(true),200);else setS(false);},[active]);
+  return(<div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",height:"100%",textAlign:"center",padding:"2rem"}}>
+    <div style={{opacity:s?1:0,transform:s?"translateY(0)":"translateY(40px)",transition:"all 1s cubic-bezier(.22,1,.36,1)"}}>
+      <div style={{fontSize:".85rem",letterSpacing:".2em",textTransform:"uppercase",color:"#8B7355",marginBottom:"1.5rem"}}>A csapat új szuperképessége</div>
+      <h1 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(2.5rem,6vw,4.5rem)",fontWeight:300,color:"#2D2A26",lineHeight:1.1,marginBottom:"1.5rem",fontStyle:"italic"}}>Claude <span style={{fontWeight:600,fontStyle:"normal"}}>Team</span></h1>
+      <p style={{fontSize:"clamp(1rem,2vw,1.25rem)",color:"#6B6560",maxWidth:620,lineHeight:1.7,marginBottom:"2.5rem"}}>Egy AI asszisztens, amely megismeri a Déméter Alapítványunkat, együtt dolgozik minden részlegünkkel, és megsokszorozza a hatásunkat — egyetlen sor kód nélkül.</p>
+    </div>
+    <div style={{opacity:s?1:0,transition:"opacity 1s ease .6s",display:"flex",gap:"2rem",flexWrap:"wrap",justifyContent:"center"}}>
+      {["Adománygyűjtés","Kommunikáció","Programok","Működtetés"].map((d,i)=>(<div key={d} style={{padding:".6rem 1.4rem",borderRadius:100,background:["#E8EDE5","#FFF0E5","#E5EEF0","#F0EBE5"][i],color:["#5B7553","#C47D5A","#4A7B8C","#8B7355"][i],fontSize:".85rem",fontWeight:500,opacity:s?1:0,transform:s?"translateY(0)":"translateY(15px)",transition:`all .5s ease ${.8+i*.1}s`}}>{d}</div>))}
+    </div>
+    <div style={{marginTop:"3rem",opacity:s?.5:0,transition:"opacity 1s ease 1.2s",fontSize:".8rem",color:"#A09890"}}>Nyílbillentyűkkel vagy a navigációs pontokkal léphetsz tovább</div>
+  </div>);
+}
+
+// ═══ CH1: CHAT + PROJECTS ═══
+function ChatSlide({active}){
+  const[step,setStep]=React.useState(0);const[showOpt,setShowOpt]=React.useState(false);const[showStyled,setShowStyled]=React.useState(false);
+  React.useEffect(()=>{if(!active){setStep(0);setShowOpt(false);setShowStyled(false);}},[active]);
+  React.useEffect(()=>{if(!active)return;const t=[setTimeout(()=>setStep(1),400),setTimeout(()=>setStep(2),1200),setTimeout(()=>setStep(3),2400)];return()=>t.forEach(clearTimeout);},[active]);
+  const plainAns="A projekttudásbázisunk alapján — az arculati kézikönyvünket, az országos program dokumentációját és a 2025-ös hatásadatainkat figyelembe véve — három keretezési stratégiát javaslok...";
+  const typing=useTyping(plainAns,step>=3,14);
+  React.useEffect(()=>{if(typing.done)setTimeout(()=>setShowStyled(true),400);},[typing.done]);
+  const files=[{n:"Pályázati sablonjaink",i:"📄",d:"Előre jóváhagyott formátumok"},{n:"Arculati kézikönyvünk",i:"🎨",d:"Hang, stílus, identitás"},{n:"Támogatói profiljaink",i:"👥",d:"Szegmensek és igények"},{n:"Hatásadataink 2025",i:"📊",d:"Programeredmények"},{n:"Déméter Program leírás",i:"🏠",d:"Országos dokumentáció"}];
+  const opts=[{i:"📄",l:"Pályázati narratíva elkészítése",d:"Komplett szöveg a választott keretezéssel"},{i:"📊",l:"Hatás dashboard építése",d:"Interaktív vizualizáció 4 helyszínről"},{i:"📝",l:"Pályázati űrlap kitöltése",d:"Word dokumentum automatikus kitöltése"},{i:"🗂",l:"Támogatói összefoglaló",d:"Egyoldalas brief a bírálóknak"},{i:"📈",l:"Összehasonlító elemzés",d:"Egy ház vs. országos hatáskülönbség"}];
+  const StyledResponse=()=>(<div style={{animation:"fadeSlideUp .5s ease"}}>
+    <div style={{fontSize:".82rem",color:"#4A4540",marginBottom:".75rem",lineHeight:1.7}}>A <strong>projekttudásbázisunk</strong> alapján — az arculati kézikönyvet, az országos program dokumentációját és a 2025-ös hatásadatainkat figyelembe véve — <span style={{color:"#C47D5A",fontWeight:600}}>három keretezési stratégiát</span> javaslok:</div>
+    <div style={{display:"flex",flexDirection:"column",gap:".5rem",marginBottom:".75rem"}}>
+      {[{num:"1",title:"Rendszerszintű változás",desc:"A Déméter Program négy városban bizonyította, hogy a közösségvezérelt modell 34%-kal csökkenti az instabilitást.",color:"#5B7553",bg:"#E8EDE5"},
+        {num:"2",title:"Skálázási sikersztori",desc:"Egyetlen háztól országos programmá — a Déméter modell replikálhatósága négy helyszínen igazolódott.",color:"#C47D5A",bg:"#FFF0E5"},
+        {num:"3",title:"Közösségi hang",desc:"A lakók saját szavaikkal mesélnek, hogyan változtatta meg életüket a programunk.",color:"#4A7B8C",bg:"#E5EEF0"}
+      ].map(s=>(<div key={s.num} style={{display:"flex",gap:".6rem",padding:".6rem .75rem",background:s.bg,borderRadius:10,border:s.num==="2"?`2px solid ${s.color}`:"1px solid transparent"}}>
+        <div style={{width:24,height:24,borderRadius:"50%",background:s.color,color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontSize:".7rem",fontWeight:700,flexShrink:0}}>{s.num}</div>
+        <div><div style={{fontSize:".78rem",fontWeight:700,color:s.color}}>{s.title}</div><div style={{fontSize:".72rem",color:"#4A4540",lineHeight:1.5}}>{s.desc}</div></div>
+        {s.num==="2"&&<div style={{marginLeft:"auto",fontSize:".6rem",color:s.color,fontWeight:700,alignSelf:"center"}}>AJÁNLOTT ★</div>}
+      </div>))}
+    </div>
+    <div style={{background:"#F7F5F2",borderRadius:10,padding:".75rem",fontSize:".75rem",color:"#6B6560",lineHeight:1.6}}>
+      <strong style={{color:"#2D2A26"}}>Javaslat:</strong> A <strong style={{color:"#C47D5A"}}>2-es megközelítést</strong> ajánlom — a skálázási narratívát, mert ez mutatja legjobben a növekedési potenciálunkat.
+    </div>
+  </div>);
+  return(<div style={{display:"flex",height:"100%"}}>
+    <div style={{width:300,minWidth:260,background:"#F7F5F2",borderRight:"1px solid #E8E4DF",padding:"1.5rem",display:"flex",flexDirection:"column",gap:".5rem",opacity:step>=1?1:0,transform:step>=1?"translateX(0)":"translateX(-30px)",transition:"all .6s cubic-bezier(.22,1,.36,1)"}}>
+      <div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#A09890",marginBottom:".5rem"}}>Projekt Tudásbázis</div>
+      <div style={{fontFamily:"'Fraunces',serif",fontSize:"1.1rem",color:"#2D2A26",marginBottom:".75rem",fontWeight:500}}>🏠 Déméter Alapítvány</div>
+      {files.map((f,j)=>(<div key={f.n} style={{display:"flex",alignItems:"center",gap:".6rem",padding:".6rem",background:step>=2?"#fff":"transparent",borderRadius:8,border:step>=2?"1px solid #E8E4DF":"1px solid transparent",opacity:step>=2?1:0,transition:`all .4s ease ${j*.08}s`}}>
+        <span style={{fontSize:"1.1rem"}}>{f.i}</span><div><div style={{fontWeight:600,color:"#2D2A26",fontSize:".78rem"}}>{f.n}</div><div style={{fontSize:".65rem",color:"#A09890"}}>{f.d}</div></div>
+      </div>))}
+      <div style={{marginTop:"auto",padding:".85rem",background:"#E8EDE5",borderRadius:10,fontSize:".72rem",color:"#5B7553",lineHeight:1.6,opacity:step>=2?1:0,transition:"opacity .6s ease .5s"}}><strong>Hogyan működik:</strong> Feltöltjük egyszer a dokumentumainkat. Claude minden beszélgetésben használja ezt a kontextust.</div>
+    </div>
+    <div style={{flex:1,display:"flex",flexDirection:"column",padding:"1.5rem 2rem",overflow:"auto"}}><div style={{flex:1,display:"flex",flexDirection:"column",maxWidth:680,margin:"0 auto",width:"100%"}}>
+      <div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:"1.5rem"}}>1. fejezet — Chat + Projektek</div>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.7rem)",color:"#2D2A26",marginBottom:".4rem",fontWeight:400}}>Claude már ismeri a <em style={{color:"#5B7553"}}>Déméter Alapítványunkat</em></h2>
+      <p style={{color:"#6B6560",marginBottom:"1.5rem",fontSize:".85rem",lineHeight:1.7}}>Megosztott Projektek segítségével feltölthetjük a pályázati sablonjainkat, arculati útmutatónkat, támogatói adatainkat.</p>
+      <div style={{background:"#F0EBE5",borderRadius:"14px 14px 4px 14px",padding:".85rem 1.1rem",marginBottom:".75rem",alignSelf:"flex-end",maxWidth:"88%",fontSize:".83rem",color:"#2D2A26",lineHeight:1.6,opacity:step>=3?1:0,transition:"all .4s ease"}}>Hogyan keretezzük a Déméter Alapítvány országos programjának hatását a következő pályázatunkban?</div>
+      <div style={{background:"#fff",border:"1px solid #E8E4DF",borderRadius:"14px 14px 14px 4px",padding:"1.1rem",maxWidth:"88%",opacity:step>=3?1:0,transition:"opacity .4s ease .3s"}}>
+        <div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:".6rem"}}><div style={{width:22,height:22,borderRadius:6,background:"#C47D5A",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",fontSize:".65rem",fontWeight:700}}>C</div><span style={{fontSize:".72rem",fontWeight:600,color:"#2D2A26"}}>Claude</span><span style={{fontSize:".6rem",color:"#A09890",marginLeft:"auto"}}>5 projektfájl</span></div>
+        {!showStyled?<div style={{fontSize:".8rem",color:"#3D3A36",lineHeight:1.75}}>{typing.d}{!typing.done&&step>=3&&<Cursor/>}</div>:<StyledResponse/>}
+      </div>
+      {showStyled&&!showOpt&&<button onClick={()=>setShowOpt(true)} style={{marginTop:"1rem",padding:".6rem 1.2rem",borderRadius:10,border:"none",cursor:"pointer",background:"linear-gradient(135deg,#5B7553,#7A9972)",color:"#fff",fontSize:".8rem",fontWeight:600,alignSelf:"flex-start",boxShadow:"0 3px 12px rgba(91,117,83,.25)"}}>✨ Mit építsünk ebből tovább?</button>}
+      {showOpt&&<div style={{marginTop:"1rem",display:"flex",flexDirection:"column",gap:".5rem",animation:"fadeSlideUp .4s ease"}}>
+        <div style={{fontSize:".7rem",fontWeight:600,color:"#8B7355",textTransform:"uppercase",letterSpacing:".1em",marginBottom:".25rem"}}>Következő lépések — válassz:</div>
+        {opts.map((o,j)=>(<div key={o.l} style={{display:"flex",alignItems:"center",gap:".7rem",padding:".7rem .85rem",background:"#fff",borderRadius:10,border:"1px solid #E8E4DF",cursor:"pointer",transition:"all .3s ease",animation:`fadeSlideUp .4s ease ${j*.08}s both`}} onMouseEnter={e=>{e.currentTarget.style.borderColor="#5B755360";}} onMouseLeave={e=>{e.currentTarget.style.borderColor="#E8E4DF";}}>
+          <span style={{fontSize:"1.2rem"}}>{o.i}</span><div><div style={{fontSize:".8rem",fontWeight:600,color:"#2D2A26"}}>{o.l}</div><div style={{fontSize:".7rem",color:"#6B6560"}}>{o.d}</div></div><span style={{marginLeft:"auto",fontSize:".7rem",color:"#5B7553"}}>→</span>
+        </div>))}
+      </div>}
+    </div></div>
+  </div>);
+}
+
+// ═══ CH2: ARTIFACTS ═══
+function ArtifactsSlide({active}){
+  const[tab,setTab]=React.useState(0);const[building,setBuilding]=React.useState(false);const[progress,setProgress]=React.useState(0);
+  React.useEffect(()=>{if(!active){setTab(0);setBuilding(false);setProgress(0);}},[active]);
+  const startB=(t)=>{setTab(t);setBuilding(true);setProgress(0);let p=0;const iv=setInterval(()=>{p+=3;setProgress(p);if(p>=100){clearInterval(iv);setBuilding(false);}},35);};
+  React.useEffect(()=>{if(active)setTimeout(()=>startB(0),800);},[active]);
+  const formFields=[{l:"Szervezet neve",v:"Déméter Alapítvány"},{l:"Székhely",v:"1052 Budapest, Váci utca 12."},{l:"Adószám",v:"18765432-1-42"},{l:"Nyilvántartási szám",v:"01-02-0012345"},{l:"Program neve",v:"Déméter Országos Program"},{l:"Kért összeg",v:"48.000.000 Ft"},{l:"Időszak",v:"2025. szept. — 2027. aug. (24 hó)"},{l:"Kedvezményezettek",v:"1.200+ család 4 városban"},{l:"Éves bevétel (2024)",v:"127.500.000 Ft"},{l:"Kuratóriumi elnök",v:"Dr. Nagy Katalin"},{l:"Kuratóriumi tagok",v:"Szabó Péter, Kiss Anna, Tóth Gábor"},{l:"Várt eredmény",v:"34%-os csökkenés a lakhatási instabilitásban"}];
+  function FormFill(){const[f,setF]=React.useState(0);React.useEffect(()=>{const iv=setInterval(()=>setF(c=>{if(c>=formFields.length){clearInterval(iv);return c;}return c+1;}),380);return()=>clearInterval(iv);},[]);
+    return(<div style={{padding:"1.25rem"}}><div style={{fontSize:".6rem",textTransform:"uppercase",letterSpacing:".15em",color:"#A09890",marginBottom:".5rem"}}>Automatikus kitöltés</div>
+      <div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:"1rem"}}><span style={{fontSize:"1.1rem"}}>📄</span><span style={{fontSize:".85rem",fontWeight:600,color:"#2D2A26"}}>Palyazat_urlap_2025.docx</span><span style={{fontSize:".6rem",color:"#4A7B8C",background:"#E5EEF0",padding:".15rem .5rem",borderRadius:100}}>Word</span></div>
+      <div style={{display:"flex",flexDirection:"column",gap:".4rem"}}>{formFields.map((x,i)=>(<div key={x.l}><div style={{fontSize:".65rem",fontWeight:600,color:"#6B6560",marginBottom:".15rem"}}>{x.l}</div><div style={{background:i<f?"#fff":"#F7F5F2",border:i<f?"1px solid #4A7B8C40":"1px solid #E8E4DF",borderRadius:8,padding:".4rem .65rem",fontSize:".75rem",color:i<f?"#2D2A26":"#C8C2BC",transition:"all .4s ease"}}>{i<f?x.v:"..."}{i===f&&<Cursor/>}</div></div>))}</div>
+      {f>=formFields.length&&<div style={{marginTop:".75rem",background:"#E5EEF0",borderRadius:10,padding:".65rem",fontSize:".72rem",color:"#4A7B8C",textAlign:"center",fontWeight:600,animation:"fadeSlideUp .4s ease"}}>✅ Kitöltés kész — Letöltés: Palyazat_urlap_2025_kitoltott.docx</div>}
+    </div>);}
+  const tabs=[{l:"Pályázati narratíva",i:"📄",c:"#5B7553"},{l:"Hatás dashboard",i:"📊",c:"#C47D5A"},{l:"Pályázat kitöltés",i:"📝",c:"#4A7B8C"}];
+  const renderC=()=>{
+    if(tab===0)return(<div style={{padding:"1.5rem"}}><div style={{fontSize:".6rem",textTransform:"uppercase",letterSpacing:".15em",color:"#A09890",marginBottom:".75rem"}}>Generált dokumentum</div><h3 style={{fontFamily:"'Fraunces',serif",fontSize:"1.2rem",marginBottom:".5rem",color:"#2D2A26"}}>Déméter Országos Program</h3><h4 style={{fontSize:".78rem",color:"#5B7553",marginBottom:".75rem",fontStyle:"italic"}}>Pályázati narratíva</h4><div style={{fontSize:".78rem",color:"#4A4540",lineHeight:1.85}}><p style={{marginBottom:".85rem"}}><strong>Vezetői összefoglaló</strong></p><p style={{marginBottom:".85rem"}}>A Déméter Alapítvány országos programja paradigmaváltást képvisel. Egyetlen közösségi háztól indulva mára négy városban — Budapesten, Debrecenben, Pécsett és Szegeden — működő modellé nőttük ki magunkat.</p><p style={{marginBottom:".85rem"}}><strong>A skálázás története</strong></p><p style={{marginBottom:".85rem"}}>Ami 2021-ben egyetlen Déméter Házként indult, az mára az ország négy régiójában bizonyítja hatékonyságát.</p><p style={{marginBottom:".85rem"}}><strong>Mérhető eredmények</strong></p><p>Programunk országos szinten 34%-os csökkenést ért el a lakhatási instabilitásban. 1.200 család számára jelenti a biztonságot.</p></div></div>);
+    if(tab===1)return(<div style={{padding:"1.25rem"}}><div style={{fontSize:".6rem",textTransform:"uppercase",letterSpacing:".15em",color:"#A09890",marginBottom:".75rem"}}>Interaktív eredmény</div><h3 style={{fontFamily:"'Fraunces',serif",fontSize:"1.1rem",marginBottom:"1rem",color:"#2D2A26"}}>Országos Hatás Dashboard</h3><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:".6rem",marginBottom:"1rem"}}>{[{city:"Budapest",fam:"487",st:"91%",c:"#5B7553",bg:"#E8EDE5"},{city:"Debrecen",fam:"312",st:"87%",c:"#C47D5A",bg:"#FFF0E5"},{city:"Pécs",fam:"228",st:"89%",c:"#4A7B8C",bg:"#E5EEF0"},{city:"Szeged",fam:"198",st:"92%",c:"#8B7355",bg:"#F0EBE5"}].map(x=>(<div key={x.city} style={{background:x.bg,borderRadius:10,padding:".85rem"}}><div style={{fontSize:".68rem",color:x.c,fontWeight:600,textTransform:"uppercase",letterSpacing:".08em"}}>{x.city}</div><div style={{fontSize:"1.4rem",fontWeight:700,color:x.c,fontFamily:"'Fraunces',serif"}}>{x.fam}</div><div style={{fontSize:".65rem",color:"#6B6560"}}>család | {x.st} stabilitás</div></div>))}</div><div style={{background:"#fff",borderRadius:10,border:"1px solid #E8E4DF",padding:".85rem"}}><div style={{fontSize:".72rem",fontWeight:600,color:"#2D2A26",marginBottom:".5rem"}}>Egy ház vs. Országos</div><div style={{display:"flex",gap:".75rem",alignItems:"flex-end"}}><div style={{textAlign:"center",flex:1}}><div style={{height:50,background:"#C47D5A40",borderRadius:"6px 6px 0 0",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{fontSize:".9rem",fontWeight:700,color:"#C47D5A"}}>127</span></div><div style={{fontSize:".6rem",color:"#6B6560",marginTop:".25rem"}}>1 Déméter Ház</div></div><div style={{textAlign:"center",flex:1}}><div style={{height:130,background:"linear-gradient(to top,#5B7553,#8BAF83)",borderRadius:"6px 6px 0 0",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{fontSize:"1.1rem",fontWeight:700,color:"#fff"}}>1.225</span></div><div style={{fontSize:".6rem",color:"#6B6560",marginTop:".25rem"}}>4 Város</div></div><div style={{fontSize:".7rem",color:"#5B7553",fontWeight:700,padding:".4rem .7rem",background:"#E8EDE5",borderRadius:100}}>x9.6</div></div></div></div>);
+    return <FormFill/>;
+  };
+  return(<div style={{display:"flex",height:"100%"}}><div style={{flex:"0 0 330px",display:"flex",flexDirection:"column",justifyContent:"center",padding:"1.5rem 2rem"}}><div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:"1.25rem"}}>2. fejezet — Elkészült anyagok</div><h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.6rem)",color:"#2D2A26",marginBottom:".4rem",fontWeight:400,lineHeight:1.2}}>Claude nem csak <em>válaszol</em> — hanem <em style={{color:"#5B7553"}}>épít</em></h2><p style={{color:"#6B6560",marginBottom:"1.5rem",fontSize:".82rem",lineHeight:1.7}}>Az 1. fejezetből érkező eredményekből három dolgot építhetünk:</p><div style={{display:"flex",flexDirection:"column",gap:".4rem"}}>{tabs.map((a,i)=>(<button key={a.l} onClick={()=>startB(i)} style={{display:"flex",alignItems:"center",gap:".65rem",padding:".75rem .85rem",borderRadius:10,border:"none",cursor:"pointer",background:tab===i?"#fff":"transparent",boxShadow:tab===i?"0 2px 12px rgba(0,0,0,.08)":"none",transition:"all .3s ease",textAlign:"left"}}><span style={{fontSize:"1.2rem"}}>{a.i}</span><div><div style={{fontSize:".8rem",fontWeight:600,color:tab===i?a.c:"#6B6560"}}>{a.l}</div><div style={{fontSize:".65rem",color:"#A09890"}}>Kattints</div></div></button>))}</div></div><div style={{flex:1,background:"#fff",borderLeft:"1px solid #E8E4DF",display:"flex",flexDirection:"column",overflow:"auto"}}>{building&&<div style={{height:3,background:"#F0EBE5"}}><div style={{height:"100%",width:`${progress}%`,background:tabs[tab].c,transition:"width .08s linear",borderRadius:"0 2px 2px 0"}}/></div>}<div style={{opacity:progress>15?1:0,transition:"opacity .4s ease",clipPath:`inset(0 ${Math.max(0,100-progress)}% 0 0)`}}>{renderC()}</div></div></div>);
+}
+
+// ═══ CH3: COWORK ═══
+function CoworkSlide({active}){
+  const[step,setStep]=React.useState(-1);const[fp,setFp]=React.useState(false);const[tt,setTt]=React.useState(false);const[exec,setExec]=React.useState(false);const[es,setEs]=React.useState(-1);const[out,setOut]=React.useState(false);
+  React.useEffect(()=>{if(!active){setStep(-1);setFp(false);setTt(false);setExec(false);setEs(-1);setOut(false);}},[active]);
+  const exSteps=[{l:"47 fájl vizsgálata...",i:"🔍",t:1000},{l:"Kategorizálás: pályázatok, jelentések...",i:"📂",t:1100},{l:"12 támogatói fájl 4 almappából",i:"👥",t:900},{l:"Mappastruktúra újraszervezése...",i:"🗂",t:1100},{l:"Összefoglaló: Palyazati_attekintes.docx",i:"📄",t:1200},{l:"Táblázat: Tamogatoi_index.xlsx",i:"📊",t:1000},{l:"Minden kész. 3 kimenet elkészült.",i:"✅",t:600}];
+  const startE=()=>{setExec(true);setEs(0);let c=0;exSteps.forEach((s,i)=>{c+=s.t;setTimeout(()=>{setEs(i);if(i===exSteps.length-1)setTimeout(()=>setOut(true),800);},c);});};
+  const task="Rendezd a mappánkat, készíts összefoglaló jelentést, és hozz létre táblázatot az összes támogatóhoz kapcsolódó fájlról";
+  const typing=useTyping(task,tt,20);
+  return(<div style={{display:"flex",flexDirection:"column",height:"100%"}}>
+    <div style={{padding:"1.5rem 2rem .75rem",textAlign:"center"}}><div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".5rem"}}>3. fejezet — Önálló munkavégzés</div><h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.3rem,2.5vw,1.8rem)",color:"#2D2A26",fontWeight:400}}>Claude <em style={{color:"#5B7553"}}>Cowork</em></h2><p style={{color:"#6B6560",fontSize:".82rem",maxWidth:560,margin:"0 auto"}}>Adjunk feladatot és mappát. Claude önállóan dolgozik.</p></div>
+    <div style={{flex:1,display:"flex",justifyContent:"center",padding:".75rem 2rem 1.5rem",overflow:"auto"}}><div style={{width:"100%",maxWidth:700}}>
+      {step<0&&<div style={{textAlign:"center",marginTop:"1.5rem"}}><button onClick={()=>setStep(0)} style={{padding:".85rem 1.75rem",borderRadius:12,border:"none",cursor:"pointer",background:"linear-gradient(135deg,#5B7553,#7A9972)",color:"#fff",fontSize:".88rem",fontWeight:600,boxShadow:"0 4px 20px rgba(91,117,83,.3)"}}>📁 Adjunk hozzáférést egy mappához</button><p style={{marginTop:".75rem",fontSize:".75rem",color:"#A09890"}}>Kattints a szimuláció indításához</p></div>}
+      {step===0&&!fp&&<div style={{background:"#fff",borderRadius:14,border:"1px solid #E8E4DF",boxShadow:"0 8px 40px rgba(0,0,0,.08)",padding:"1.25rem",animation:"fadeSlideUp .4s ease"}}><div style={{fontSize:".75rem",fontWeight:600,color:"#2D2A26",marginBottom:".75rem"}}>Válassz mappát</div>{["📁 Pályázati Működés","📁 Kommunikáció","📁 Kuratóriumi anyagok","📁 Programjelentések"].map(f=>(<div key={f} onClick={()=>{if(f.includes("Pályázati"))setFp(true);}} style={{padding:".65rem .85rem",borderRadius:8,cursor:"pointer",display:"flex",alignItems:"center",gap:".5rem",background:f.includes("Pályázati")?"#E8EDE5":"transparent",border:f.includes("Pályázati")?"1px solid #5B7553":"1px solid transparent",marginBottom:".4rem",fontSize:".82rem",color:"#2D2A26"}} onMouseEnter={e=>{if(!f.includes("Pályázati"))e.currentTarget.style.background="#F7F5F2";}} onMouseLeave={e=>{if(!f.includes("Pályázati"))e.currentTarget.style.background="transparent";}}>{f}{f.includes("Pályázati")&&<span style={{marginLeft:"auto",fontSize:".68rem",color:"#5B7553",fontWeight:600}}>← Válaszd ezt</span>}</div>))}</div>}
+      {fp&&!exec&&<div style={{animation:"fadeSlideUp .4s ease"}}><div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:".75rem"}}><span>📁</span><span style={{fontSize:".8rem",fontWeight:600,color:"#5B7553"}}>Pályázati Működés</span><span style={{fontSize:".6rem",color:"#A09890",background:"#E8EDE5",padding:".15rem .5rem",borderRadius:100}}>Kiválasztva</span></div><div style={{background:"#fff",borderRadius:12,border:"1px solid #E8E4DF",padding:"1rem",marginBottom:".75rem"}}><div style={{fontSize:".7rem",color:"#A09890",marginBottom:".35rem"}}>Feladat:</div><div style={{fontSize:".85rem",color:"#2D2A26",lineHeight:1.6,minHeight:"1.5em"}}>{tt?typing.d:<span style={{color:"#C8C2BC"}}>Írd le, mit szeretnél...</span>}{tt&&!typing.done&&<Cursor/>}</div></div>{!tt?<button onClick={()=>setTt(true)} style={{padding:".6rem 1.2rem",borderRadius:10,border:"none",cursor:"pointer",background:"#C47D5A",color:"#fff",fontSize:".8rem",fontWeight:600}}>Feladat begépelése</button>:typing.done?<button onClick={startE} style={{padding:".6rem 1.2rem",borderRadius:10,border:"none",cursor:"pointer",background:"linear-gradient(135deg,#5B7553,#7A9972)",color:"#fff",fontSize:".8rem",fontWeight:600,boxShadow:"0 4px 16px rgba(91,117,83,.25)"}}>⚡ Végrehajtás</button>:null}</div>}
+      {exec&&!out&&<div style={{animation:"fadeSlideUp .3s ease"}}><div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:"1rem"}}><div style={{width:8,height:8,borderRadius:"50%",background:es<exSteps.length-1?"#C47D5A":"#5B7553",animation:es<exSteps.length-1?"pulse 1s infinite":"none"}}/><span style={{fontSize:".72rem",fontWeight:600,color:es<exSteps.length-1?"#C47D5A":"#5B7553"}}>{es<exSteps.length-1?"Claude dolgozik...":"Kész!"}</span></div>{exSteps.map((s,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:".6rem",padding:".6rem .85rem",borderRadius:8,background:i<=es?"#fff":"#F7F5F2",border:i<=es?"1px solid #E8E4DF":"1px solid transparent",opacity:i<=es?1:.3,transform:i<=es?"translateX(0)":"translateX(10px)",transition:"all .4s cubic-bezier(.22,1,.36,1)",marginBottom:".35rem"}}><span style={{fontSize:"1rem"}}>{i<es?"✅":s.i}</span><span style={{fontSize:".78rem",color:i<=es?"#2D2A26":"#A09890"}}>{s.l}</span></div>))}</div>}
+      {out&&<div style={{animation:"fadeSlideUp .5s ease"}}>
+        <div style={{textAlign:"center",marginBottom:".75rem"}}><div style={{fontFamily:"'Fraunces',serif",fontSize:"1.1rem",color:"#5B7553"}}>✨ Eredmény</div></div>
+        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:".6rem",marginBottom:".75rem"}}>{[{i:"🗂",t:"Rendezett mappa",d:"4 kategória",bg:"#E8EDE5",c:"#5B7553"},{i:"📄",t:"Összefoglaló",d:"12 oldal, 47 fájl",bg:"#FFF0E5",c:"#C47D5A"},{i:"📊",t:"Támogatói index",d:"12 fájl, szűrhető",bg:"#E5EEF0",c:"#4A7B8C"}].map(o=>(<div key={o.t} style={{background:o.bg,borderRadius:12,padding:".85rem",textAlign:"center"}}><div style={{fontSize:"1.3rem",marginBottom:".3rem"}}>{o.i}</div><div style={{fontSize:".75rem",fontWeight:700,color:o.c,marginBottom:".2rem"}}>{o.t}</div><div style={{fontSize:".65rem",color:"#6B6560",lineHeight:1.5}}>{o.d}</div></div>))}</div>
+        {/* Summary report document */}
+        <div style={{background:"#fff",borderRadius:14,border:"1px solid #E8E4DF",padding:"1.25rem",marginBottom:".75rem",boxShadow:"0 2px 12px rgba(0,0,0,.06)"}}>
+          <div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:".75rem",paddingBottom:".5rem",borderBottom:"1px solid #E8E4DF"}}><span style={{fontSize:"1.1rem"}}>📄</span><span style={{fontSize:".82rem",fontWeight:700,color:"#2D2A26"}}>Palyazati_attekintes.docx</span><span style={{fontSize:".58rem",color:"#C47D5A",background:"#FFF0E5",padding:".15rem .4rem",borderRadius:100}}>Generálva</span></div>
+          <div style={{fontSize:".72rem",color:"#4A4540",lineHeight:1.7}}>
+            <div style={{fontWeight:700,color:"#2D2A26",marginBottom:".3rem"}}>Pályázati Működés — Összefoglaló Jelentés</div>
+            <div style={{marginBottom:".4rem"}}><strong style={{color:"#5B7553"}}>47 fájl</strong> feldolgozva | <strong style={{color:"#C47D5A"}}>12 támogatói</strong> | <strong style={{color:"#4A7B8C"}}>4 kategória</strong></div>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:".5rem",marginBottom:".5rem"}}>
+              {[{t:"Aktív pályázatok",v:"8 db",c:"#5B7553"},{t:"Lejárt/archivált",v:"14 db",c:"#8B7355"},{t:"Támogatói rekordok",v:"12 fájl",c:"#C47D5A"},{t:"Sablonok",v:"13 db",c:"#4A7B8C"}].map(x=>(<div key={x.t} style={{background:"#F7F5F2",borderRadius:8,padding:".4rem .6rem"}}><div style={{fontSize:".6rem",color:"#A09890"}}>{x.t}</div><div style={{fontSize:".82rem",fontWeight:700,color:x.c}}>{x.v}</div></div>))}
+            </div>
+            <div style={{fontSize:".65rem",color:"#6B6560"}}>Legutóbbi módosítás: Szept. 3. | Legrégebbi fájl: 2022. jan. | Duplikátumok: 3 (jelölve)</div>
+          </div>
+        </div>
+        <div style={{background:"linear-gradient(135deg,#E8EDE5,#F0EBE5)",borderRadius:14,padding:"1rem",textAlign:"center",border:"1px solid #D4CFC8"}}><div style={{fontFamily:"'Fraunces',serif",fontSize:"1rem",color:"#2D2A26",marginBottom:".3rem"}}>Ezt csinálja a Claude Cowork.</div><div style={{fontSize:".82rem",color:"#5B7553",fontWeight:600}}>Nincs kód. Nincs fejlesztő. Csak a feladatunk — elvégezve.</div></div>
+      </div>}
+    </div></div>
+  </div>);
+}
+
+// ═══ CH4: CONNECTORS + MCP/CLI ═══
+function ConnSlide({active}){
+  const[q,setQ]=React.useState(false);const[r,setR]=React.useState([]);const[mcpOpen,setMcpOpen]=React.useState(false);const[cliOpen,setCliOpen]=React.useState(false);
+  React.useEffect(()=>{if(!active){setQ(false);setR([]);setMcpOpen(false);setCliOpen(false);}},[active]);
+  const src=[
+    {n:"Google Drive",i:"📁",c:"#4285F4",b:"Demeter_Tamogatasi_Kampany_Q3.docx — Cél: ",h:"15%-os növekedés a rendszeres adományoknál",a:""},
+    {n:"Slack",i:"💬",c:"#4A154B",b:"#fundraising — Zsófi: A Q3 kampányunkban a ",h:"konkrét eredményekre reagálnak a támogatók",a:" — használjuk a számainkat!"},
+    {n:"HubSpot",i:"🟠",c:"#FF7A59",b:"Q3 Megtartás: 847 kontakt, ",h:"34% megnyitás, 12% átkattintás",a:". Legjobb: Nagytámogatók."},
+    {n:"ClickUp",i:"🟣",c:"#7B68EE",b:"Feladat: Q3 üzenetek — ",h:"kész szept. 3., felelős: Gábor",a:". Kapcsolt: kampány brief."},
+  ];
+  const go=()=>{setQ(true);src.forEach((_,i)=>setTimeout(()=>setR(x=>[...x,i]),800+i*700));};
+  const used=["Google Drive","Slack","HubSpot","ClickUp"];
+  const grps=[{t:"Jelenlegi eszközeink",items:["Gmail","Google Calendar","Google Drive","Canva","Slack","HubSpot","ClickUp","Make","Chrome","ElevenLabs","Word","MS Clarity"],c:"#5B7553"},{t:"Elérhető, ha kell",items:["Notion","Supabase","Ahrefs","Cloudflare","Klaviyo","ActiveCampaign"],c:"#4A7B8C"}];
+  const mcpItems=[{t:"Belső adomány-nyilvántartó",d:"Saját CRM adatbázisunk"},{t:"Pályázatfigyelő API",d:"Automatikus kiírás-monitorozás"},{t:"Belső riporting rendszer",d:"Program-eredmény adatbázis"}];
+
+  return(<div style={{display:"flex",height:"100%",overflow:"auto"}}>
+    {/* LEFT: search or MCP detail */}
+    <div style={{flex:1,padding:"1.5rem 2rem",display:"flex",flexDirection:"column"}}>
+      <div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".75rem"}}>4. fejezet — Csatlakozók</div>
+      {!mcpOpen?<>
+        <h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.6rem)",color:"#2D2A26",marginBottom:".35rem",fontWeight:400}}>Egy kérdés. <em style={{color:"#5B7553"}}>Minden forrásunk.</em></h2>
+        <p style={{color:"#6B6560",fontSize:".82rem",lineHeight:1.7,marginBottom:"1.25rem",maxWidth:500}}>Claude egyszerre kérdezi az összes eszközünket.</p>
+        <div style={{background:"#fff",borderRadius:12,border:"1px solid #E8E4DF",padding:".85rem 1rem",marginBottom:".75rem",maxWidth:500}}><div style={{fontSize:".85rem",color:"#2D2A26",fontStyle:"italic"}}>Mit mondtunk a Q3-as Déméter támogatási kampányunkról?</div></div>
+        {!q&&<button onClick={go} style={{padding:".55rem 1.1rem",borderRadius:10,border:"none",cursor:"pointer",background:"#C47D5A",color:"#fff",fontSize:".78rem",fontWeight:600,alignSelf:"flex-start"}}>Keresés minden forrásban</button>}
+        {q&&<div style={{display:"flex",flexDirection:"column",gap:".5rem",maxWidth:500}}>{src.map((s,i)=>(<div key={s.n} style={{padding:".75rem .85rem",borderRadius:10,background:"#fff",border:r.includes(i)?`1px solid ${s.c}30`:"1px solid #E8E4DF",opacity:r.includes(i)?1:.3,transform:r.includes(i)?"translateX(0)":"translateX(15px)",transition:"all .5s cubic-bezier(.22,1,.36,1)"}}><div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:".3rem"}}><span>{s.i}</span><span style={{fontSize:".72rem",fontWeight:700,color:s.c}}>{s.n}</span>{r.includes(i)&&<span style={{marginLeft:"auto",fontSize:".6rem",color:"#5B7553"}}>✓</span>}</div>{r.includes(i)&&<div style={{fontSize:".75rem",color:"#4A4540",lineHeight:1.6}}>{s.b}<span style={{background:"#FFF3CD",padding:".1rem .3rem",borderRadius:3,fontWeight:600,color:"#2D2A26"}}>{s.h}</span>{s.a}</div>}</div>))}</div>}
+      </>:<>
+        <h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.1rem,2vw,1.4rem)",color:"#2D2A26",marginBottom:".5rem",fontWeight:400}}>
+          {cliOpen?"Két út az egyedi integrációkhoz":"MCP — Egyedi csatlakozók"}
+        </h2>
+        <div style={{display:"flex",flexDirection:"column",gap:".75rem",animation:"fadeSlideUp .4s ease"}}>
+          <div style={{background:"#fff",borderRadius:12,border:"1px solid #5B755340",padding:"1.25rem"}}>
+            <div style={{fontSize:".72rem",color:"#5B7553",fontWeight:600,textTransform:"uppercase",letterSpacing:".1em",marginBottom:".5rem"}}>🔧 Model Context Protocol</div>
+            <p style={{fontSize:".78rem",color:"#4A4540",lineHeight:1.6,marginBottom:".75rem"}}>Nyílt szabvány, ami lehetővé teszi, hogy Claude bármilyen egyedi rendszerünkhöz csatlakozzon — API-khoz, adatbázisokhoz, belső eszközökhöz.</p>
+            <div style={{display:"flex",flexDirection:"column",gap:".4rem"}}>
+              {mcpItems.map(x=>(<div key={x.t} style={{display:"flex",alignItems:"center",gap:".5rem",padding:".5rem .7rem",background:"#E8EDE5",borderRadius:8}}>
+                <div style={{width:6,height:6,borderRadius:"50%",background:"#5B7553",flexShrink:0}}/><div><div style={{fontSize:".75rem",fontWeight:600,color:"#5B7553"}}>{x.t}</div><div style={{fontSize:".65rem",color:"#6B6560"}}>{x.d}</div></div>
+              </div>))}
+            </div>
+            <div style={{marginTop:".75rem",display:"flex",gap:".35rem"}}>{["Claude kérést küld","MCP fogadja","Eszköz válaszol","Claude feldolgozza"].map((x,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:".25rem"}}><div style={{background:"#5B7553",color:"#fff",width:18,height:18,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontSize:".55rem",fontWeight:700}}>{i+1}</div><span style={{fontSize:".62rem",color:"#4A4540"}}>{x}</span>{i<3&&<span style={{color:"#5B7553",fontSize:".7rem"}}>→</span>}</div>))}
+            </div>
+          </div>
+          {cliOpen&&<div style={{background:"#1E1E2E",borderRadius:12,padding:"1.25rem",color:"#CDD6F4",fontFamily:"monospace",fontSize:".72rem",lineHeight:1.7,animation:"fadeSlideUp .4s ease"}}>
+            <div style={{color:"#4A7B8C",fontWeight:600,fontSize:".68rem",textTransform:"uppercase",letterSpacing:".1em",marginBottom:".5rem",fontFamily:"'DM Sans',sans-serif"}}>⌨️ CLI — Claude Code (hamarosan)</div>
+            <div style={{color:"#89B4FA"}}>$ claude</div>
+            <div style={{color:"#A6E3A1"}}>  Elemezd a donor adatbázisunkat</div>
+            <div style={{color:"#A6E3A1"}}>  ✓ 2.847 rekord | ✓ 4 szegmens</div>
+            <div style={{color:"#F9E2AF"}}>  → Javaslat.md kész</div>
+            <div style={{marginTop:".5rem",color:"#A6ADC8",fontFamily:"'DM Sans',sans-serif",fontSize:".65rem"}}>Fejlesztőknek: CI/CD, kód, adatbázis — terminálból. Kiegészíti a böngészős élményt.</div>
+          </div>}
+        </div>
+      </>}
+    </div>
+    {/* RIGHT panel */}
+    <div style={{width:300,minWidth:260,background:"#F7F5F2",borderLeft:"1px solid #E8E4DF",padding:"1.25rem",overflow:"auto",display:"flex",flexDirection:"column"}}>
+      {grps.map(g=>(<div key={g.t} style={{marginBottom:"1rem"}}><div style={{fontSize:".65rem",letterSpacing:".12em",textTransform:"uppercase",color:g.c,fontWeight:600,marginBottom:".5rem"}}>{g.t}</div><div style={{display:"flex",flexWrap:"wrap",gap:".3rem"}}>{g.items.map(item=>{const u=used.includes(item);return(<span key={item} style={{padding:".2rem .5rem",borderRadius:100,fontSize:".65rem",background:u?"#FFF3CD":"#fff",border:u?"1.5px solid #C47D5A":"1px solid #E8E4DF",color:u?"#C47D5A":"#4A4540",fontWeight:u?600:400}}>{item}{u&&" ⚡"}</span>);})}</div></div>))}
+      <div style={{fontSize:".6rem",color:"#A09890",fontStyle:"italic",marginBottom:".75rem"}}>⚡ = a példában most használva</div>
+      {/* MCP box */}
+      <div onClick={()=>{setMcpOpen(true);setTimeout(()=>setCliOpen(true),1500);}} style={{
+        background:mcpOpen?"#5B7553":"#fff",color:mcpOpen?"#fff":"#2D2A26",
+        borderRadius:10,border:mcpOpen?"none":"2px solid #5B7553",padding:".75rem",cursor:"pointer",
+        marginBottom:".5rem",transition:"all .4s ease",
+      }}>
+        <div style={{fontSize:".75rem",fontWeight:700,marginBottom:".2rem"}}>🔧 MCP — Egyedi csatlakozók</div>
+        <div style={{fontSize:".65rem",opacity:.8,lineHeight:1.4}}>{mcpOpen?"Megnyitva — bal oldalon a részletek":"Kattints: Belső adatbázis, pályázatfigyelő, adomány-nyilvántartó..."}</div>
+      </div>
+      {/* CLI box */}
+      <div style={{
+        background:cliOpen?"#4A7B8C":"#F7F5F2",color:cliOpen?"#fff":"#A09890",
+        borderRadius:10,border:cliOpen?"none":"1px dashed #C8C2BC",padding:".75rem",
+        transition:"all .6s ease",opacity:cliOpen?1:.5,
+      }}>
+        <div style={{fontSize:".75rem",fontWeight:700,marginBottom:".2rem"}}>{cliOpen?"⌨️ CLI — Claude Code":"⌨️ CLI — Hamarosan"}</div>
+        <div style={{fontSize:".65rem",opacity:.8,lineHeight:1.4}}>{cliOpen?"Fejlesztőknek — terminálból dolgozik":"Aktív az MCP után"}</div>
+      </div>
+    </div>
+  </div>);
+}
+
+// ═══ CH5: SEARCH ═══
+function SearchSlide({active}){const[s,setS]=React.useState(false);const[r,setR]=React.useState([]);const[exp,setExp]=React.useState(null);React.useEffect(()=>{if(!active){setS(false);setR([]);setExp(null);}},[active]);
+  const items=[{src:"ClickUp",i:"🟣",t:"🔴 Sürgős: Pályázati határidő holnap",sn:"NKA pályázatunk — holnap 23:59. Hiányzik az aláírt csatolmány.",tm:"Ma",nx:"Claude: Összefoglaló ellenőrzés + csatolmánylista — indítom?",c:"#E74C3C"},{src:"Gmail",i:"✉️",t:"📧 Nagytámogató levele",sn:"Kovács András (500e Ft/év) érdeklődik gálánkról. 2 napja válasz nélkül.",tm:"2 napja",nx:"Claude: Írok egy személyes választ — csak te tudod elküldeni. Elkezdtem →",c:"#C47D5A"},{src:"Slack",i:"💬",t:"💬 Döntésre vár: Kommunikációs tervünk",sn:"Zsófi kérdezi: Elfogadjuk a riportunk új formátumát? Konszenzus nincs.",tm:"Tegnap",nx:"Claude: Összefoglalom az érveket + javaslatot készítek.",c:"#4A154B"},{src:"Drive",i:"📁",t:"📄 Felülvizsgálandó: Program beszámolónk",sn:"Demeter_Beszamolo_Q2_DRAFT.docx — Hiányzik: pécsi adataink.",tm:"4 napja",nx:"Claude: Kiegészítem a pécsi adatokkal és előkészítem.",c:"#4285F4"},{src:"Calendar",i:"📅",t:"📅 Mai megbeszéléseink",sn:"10:00 Standup | 14:00 Kuratóriumi előkészítő | 16:30 Kovács A. hívás",tm:"Ma",nx:"Claude: Briefing dokumentumot készítek a kuratóriumi ülésünkhöz.",c:"#0D652D"}];
+  const go=()=>{setS(true);items.forEach((_,i)=>setTimeout(()=>setR(x=>[...x,i]),400+i*450));};
+  return(<div style={{display:"flex",flexDirection:"column",height:"100%",padding:"1.5rem 2rem",alignItems:"center",overflow:"auto"}}><div style={{maxWidth:720,width:"100%"}}>
+    <div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".5rem",textAlign:"center"}}>5. fejezet — Keresés</div>
+    <h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.6rem)",color:"#2D2A26",marginBottom:".3rem",fontWeight:400,textAlign:"center"}}><em style={{color:"#5B7553"}}>Napindító</em> — minden prioritásunk egy helyen</h2>
+    <p style={{color:"#6B6560",fontSize:".8rem",textAlign:"center",marginBottom:"1.5rem",lineHeight:1.7}}>Claude átnézi a Slacket, Drive-ot, e-mailt, ClickUpot — és összerakja a napunkat.</p>
+    <div style={{display:"flex",alignItems:"center",gap:".75rem",background:"#fff",borderRadius:12,border:"1px solid #E8E4DF",padding:".75rem 1rem",boxShadow:"0 4px 20px rgba(0,0,0,.06)",marginBottom:"1.25rem"}}><span>🔍</span><div style={{flex:1,fontSize:".85rem",color:s?"#2D2A26":"#A09890"}}>Mik a mai prioritásaim?</div>{!s&&<button onClick={go} style={{padding:".45rem .85rem",borderRadius:8,border:"none",cursor:"pointer",background:"#5B7553",color:"#fff",fontSize:".72rem",fontWeight:600}}>Keresés</button>}</div>
+    <div style={{display:"flex",flexDirection:"column",gap:".5rem"}}>{items.map((x,i)=>(<div key={i} onClick={()=>setExp(exp===i?null:i)} style={{background:"#fff",borderRadius:12,border:"1px solid #E8E4DF",overflow:"hidden",opacity:r.includes(i)?1:0,transform:r.includes(i)?"translateY(0)":"translateY(15px)",transition:"all .5s cubic-bezier(.22,1,.36,1)",cursor:"pointer"}}><div style={{padding:".85rem 1rem"}}><div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:".3rem"}}><span>{x.i}</span><span style={{fontSize:".65rem",fontWeight:600,color:x.c,textTransform:"uppercase",letterSpacing:".08em"}}>{x.src}</span><span style={{marginLeft:"auto",fontSize:".62rem",color:"#C8C2BC"}}>{x.tm}</span></div><div style={{fontSize:".8rem",fontWeight:600,color:"#2D2A26",marginBottom:".2rem"}}>{x.t}</div><div style={{fontSize:".75rem",color:"#6B6560",lineHeight:1.6}}>{x.sn}</div></div>{exp===i&&<div style={{padding:".75rem 1rem",background:"#E8EDE5",borderTop:"1px solid #D4DDD0",animation:"fadeSlideUp .3s ease"}}><div style={{fontSize:".75rem",color:"#5B7553",lineHeight:1.6,display:"flex",gap:".5rem"}}><span>🤖</span><div><strong>Következő lépés:</strong> {x.nx}</div></div></div>}</div>))}</div>
+    {r.length>=items.length&&<div style={{marginTop:"1rem",textAlign:"center",fontSize:".72rem",color:"#A09890",animation:"fadeSlideUp .4s ease"}}>Kattints bármelyikre → Claude következő lépést javasol</div>}
+  </div></div>);
+}
+
+// ═══ CH6: TEAMS ═══
+function TeamsSlide({active}){const[e,setE]=React.useState(null);
+  const d=[{n:"Adománygyűjtés",i:"💰",c:"#5B7553",bg:"#E8EDE5",p:"Pályázati Központ",w:["Pályázatfigyelés","Prospekt kutatás","LOI piszkozat","Narratíva készítés","Köszönőlevél"],a:"Pályázati naptár"},{n:"Kommunikáció",i:"📢",c:"#C47D5A",bg:"#FFF0E5",p:"Tartalom Hub",w:["Blog bejegyzés","Social batch","Hírlevél","Sajtóanyag"],a:"Tartalomnaptár AI-témákkal"},{n:"Programok",i:"🌱",c:"#4A7B8C",bg:"#E5EEF0",p:"Hatás & Értékelés",w:["Eredményjelentés","Sikertörténet","Logikai modell","Hatásértékelés"],a:"Hatás dashboard"},{n:"Működtetés",i:"⚙️",c:"#8B7355",bg:"#F0EBE5",p:"Operatív Központ",w:["Jegyzőkönyv","Szabályzat frissítés","Beszerzés","Onboarding"],a:"Onboarding checklist"},{n:"Kutatás",i:"🔬",c:"#7B68EE",bg:"#F0EDF8",p:"Tudásközpont",w:["Szakirodalom","Kérdőív elemzés","White paper"],a:"Evidenciatérkép"},{n:"Tech",i:"💻",c:"#2D8CFF",bg:"#E5F0FA",p:"Rendszerek",w:["Adatmigráció","Integráció","Hibaelhárítás"],a:"Architektúra diagram"}];
+  return(<div style={{display:"flex",flexDirection:"column",height:"100%",padding:"1.25rem 1.75rem",overflow:"auto"}}>
+    <div style={{textAlign:"center",marginBottom:".5rem"}}><div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".4rem"}}>6. fejezet — Csapatstruktúrák</div><h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.6rem)",color:"#2D2A26",fontWeight:400}}>Minden részlegünk saját <em style={{color:"#5B7553"}}>munkateret</em> kap</h2></div>
+    <div style={{textAlign:"center",marginBottom:"1rem",fontSize:".78rem",color:"#6B6560",lineHeight:1.6}}>
+      (Ez a funkció úgy működik, mint a <span style={{background:"#E5EEF0",color:"#4A7B8C",fontWeight:700,padding:".1rem .4rem",borderRadius:4}}>Team GPT</span>-ben a <span style={{background:"#FFF0E5",color:"#C47D5A",fontWeight:700,padding:".1rem .4rem",borderRadius:4}}>knowledge base</span>.)
+    </div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:".75rem",flex:1}}>{d.map((x,i)=>(<div key={x.n} onClick={()=>setE(e===i?null:i)} style={{background:"#fff",borderRadius:14,border:`1px solid ${e===i?x.c+"40":"#E8E4DF"}`,padding:"1rem",cursor:"pointer",boxShadow:e===i?`0 8px 30px ${x.c}15`:"none",transition:"all .3s ease",display:"flex",flexDirection:"column"}}><div style={{display:"flex",alignItems:"center",gap:".5rem",marginBottom:".6rem"}}><div style={{width:32,height:32,borderRadius:8,background:x.bg,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1rem"}}>{x.i}</div><div><div style={{fontSize:".82rem",fontWeight:700,color:"#2D2A26"}}>{x.n}</div><div style={{fontSize:".62rem",color:x.c,fontWeight:500}}>{x.p}</div></div></div><div style={{fontSize:".65rem",color:"#A09890",textTransform:"uppercase",letterSpacing:".1em",marginBottom:".3rem"}}>Munkafolyamatok</div>{x.w.map((w,j)=>(<div key={j} style={{fontSize:".73rem",color:"#2D2A26",marginBottom:".2rem"}}>→ {w}</div>))}<div style={{marginTop:"auto",background:x.bg,borderRadius:8,padding:".6rem",fontSize:".68rem",color:x.c,lineHeight:1.5,marginTop:".5rem"}}><strong>Kiemelt:</strong> {x.a}</div></div>))}</div>
+  </div>);
+}
+
+// ═══ CH7: PLUGINS ═══
+function PluginsSlide({active}){const[st,setSt]=React.useState(0);const[showOutput,setShowOutput]=React.useState(false);
+  React.useEffect(()=>{if(!active){setSt(0);setShowOutput(false);}},[active]);
+  React.useEffect(()=>{if(st>=6)setTimeout(()=>setShowOutput(true),800);},[st]);
+  const steps=[{l:"Plugin neve",d:"Pályázatkutató (Grant Researcher)"},{l:"Csatlakozó",d:"Candid Alapítványi Adatbázis — csatlakoztatva ✓"},{l:"Skill hozzáadása",d:"Grant Writing — Pályázatírás, keretezés, narratíva"},{l:"Instrukciók",d:"Keress a fókuszterületeinknek megfelelő alapítványokat. Összegezd a jogosultságot, határidőket, támogatási összeget."},{l:"Sablon (.docx)",d:"Palyazat_Prospekt_Sablon.docx — A Déméter Alapítványunk bemutatkozása, országos eredményeink"},{l:"Telepítés",d:"Elérhető: Minden szék — Publikálva ✓"}];
+  const grants=[{name:"NKA Szociális Alap",due:"2025. nov. 15.",amt:"15-25M Ft",fit:"94%"},{name:"OFA Lakhatási Program",due:"2025. dec. 1.",amt:"30-50M Ft",fit:"91%"},{name:"EU ESZA+ Közösségfejlesztés",due:"2026. jan. 31.",amt:"50-100M Ft",fit:"87%"},{name:"MNB Alapítvány Szociális",due:"2025. okt. 30.",amt:"10-20M Ft",fit:"85%"}];
+  return(<div style={{display:"flex",height:"100%",overflow:"auto"}}><div style={{flex:1,padding:"1.5rem 2rem",display:"flex",flexDirection:"column",justifyContent:"center"}}><div style={{maxWidth:560}}>
+    <div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".75rem"}}>7. fejezet — Pluginek + Skillek</div>
+    <h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.6rem)",color:"#2D2A26",marginBottom:".35rem",fontWeight:400}}>Építsünk <em style={{color:"#5B7553"}}>egyedi AI eszközt</em> percek alatt</h2>
+    <p style={{color:"#6B6560",fontSize:".8rem",lineHeight:1.7,marginBottom:"1.5rem"}}>Pluginek = csatlakozók + skillek + instrukciók + sablonok.</p>
+    <div style={{display:"flex",flexDirection:"column",gap:".4rem"}}>{steps.map((s,i)=>(<div key={i} onClick={()=>setSt(Math.max(st,i+1))} style={{display:"flex",alignItems:"flex-start",gap:".65rem",padding:".7rem .85rem",borderRadius:10,cursor:"pointer",background:i<st?"#fff":i===st?"#F7F5F2":"#FAFAF9",border:i<st?"1px solid #5B755340":i===st?"1px solid #C47D5A40":"1px solid #E8E4DF",opacity:i<=st?1:.5,transition:"all .3s ease"}}><div style={{width:22,height:22,borderRadius:"50%",flexShrink:0,background:i<st?"#5B7553":i===st?"#C47D5A":"#E8E4DF",color:i<=st?"#fff":"#A09890",display:"flex",alignItems:"center",justifyContent:"center",fontSize:".65rem",fontWeight:700}}>{i<st?"✓":i+1}</div><div><div style={{fontSize:".78rem",fontWeight:600,color:"#2D2A26"}}>{s.l}</div>{i<=st&&<div style={{fontSize:".72rem",color:"#6B6560",marginTop:".15rem",lineHeight:1.5}}>{s.d}</div>}</div></div>))}</div>
+    {st===0&&<p style={{fontSize:".72rem",color:"#A09890",marginTop:".75rem"}}>Kattints a lépésekre</p>}
+  </div></div>
+  <div style={{width:340,minWidth:290,background:"#F7F5F2",borderLeft:"1px solid #E8E4DF",padding:"1.5rem",display:"flex",flexDirection:"column",justifyContent:"center",overflow:"auto"}}>
+    {!showOutput?<div style={{background:"#fff",borderRadius:14,border:"1px solid #E8E4DF",padding:"1.25rem",boxShadow:"0 4px 20px rgba(0,0,0,.06)",opacity:st>=6?1:.4,transition:"opacity .5s ease"}}><div style={{textAlign:"center",marginBottom:".85rem"}}><div style={{fontSize:"2rem",marginBottom:".4rem"}}>🔬</div><div style={{fontFamily:"'Fraunces',serif",fontSize:"1rem",color:"#2D2A26",fontWeight:600}}>Pályázatkutató</div><div style={{fontSize:".65rem",color:"#5B7553",marginTop:".2rem"}}>Plugin — Mindenki számára</div></div><div style={{fontSize:".72rem",color:"#6B6560",lineHeight:1.6,textAlign:"center",marginBottom:".85rem"}}>Adatbázisban keres, értékeli a megfelelőséget, generál prospektust a profilunkkal.</div><div style={{display:"flex",gap:".35rem",justifyContent:"center",flexWrap:"wrap"}}>{["Candid","Grant Writing","Instrukciók",".docx"].map(t=>(<span key={t} style={{padding:".15rem .5rem",borderRadius:100,fontSize:".62rem",background:"#E8EDE5",color:"#5B7553"}}>{t}</span>))}</div></div>
+    :<div style={{animation:"fadeSlideUp .5s ease"}}>
+      <div style={{background:"#fff",borderRadius:14,border:"1px solid #E8E4DF",padding:"1.25rem",boxShadow:"0 4px 20px rgba(0,0,0,.06)"}}>
+        <div style={{fontSize:".65rem",color:"#C47D5A",fontWeight:600,textTransform:"uppercase",letterSpacing:".1em",marginBottom:".5rem"}}>Pályázatkutató eredménye</div>
+        <div style={{fontWeight:700,fontSize:".85rem",color:"#2D2A26",marginBottom:".75rem"}}>Javasolt pályázatok, amikre stratégikusan indulhatunk:</div>
+        <div style={{display:"flex",flexDirection:"column",gap:".5rem"}}>
+          {grants.map(g=>(<div key={g.name} style={{background:"#F7F5F2",borderRadius:8,padding:".6rem .75rem"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:".2rem"}}><span style={{fontSize:".75rem",fontWeight:700,color:"#2D2A26"}}>{g.name}</span><span style={{fontSize:".62rem",fontWeight:700,color:"#5B7553",background:"#E8EDE5",padding:".1rem .4rem",borderRadius:100}}>{g.fit} illeszkedés</span></div>
+            <div style={{fontSize:".65rem",color:"#6B6560"}}>Határidő: {g.due} | Összeg: {g.amt}</div>
+          </div>))}
+        </div>
+        <div style={{marginTop:".75rem",background:"#E8EDE5",borderRadius:8,padding:".6rem",textAlign:"center",cursor:"pointer"}}>
+          <div style={{fontSize:".75rem",fontWeight:600,color:"#5B7553"}}>Indítsam az NKA pályázat előkészítését?</div>
+          <div style={{fontSize:".62rem",color:"#6B6560",marginTop:".15rem"}}>→ Narratíva + űrlap kitöltés + csatolmányok</div>
+        </div>
+      </div>
+    </div>}
+  </div></div>);
+}
+
+// ═══ CH7B: OUTREACH ═══
+function OutreachSlide({active}){const[st,setSt]=React.useState(0);const[la,setLa]=React.useState(false);const[wk,setWk]=React.useState(0);
+  React.useEffect(()=>{if(!active){setSt(0);setLa(false);setWk(0);}},[active]);
+  const steps=[{l:"Plugin neve",d:"Céges Outreach — Támogatói kapcsolatépítés"},{l:"Csatlakozó: Céges DB",d:"Országos cégadatbázis (Opten) — csatlakoztatva ✓"},{l:"Skill: CSR megértés",d:"Cégvezetők CSR motivációi, döntéshozatal"},{l:"Skill: Déméter megértése",d:"Szervezeti profilunk, hatásadataink, érték-propozíciónk"},{l:"Instrukciók",d:"Azonosítsd a 4 célrégiónk CSR-aktív vállalatait."},{l:"Sablon: E-mail sorozat",d:"3 lépés: Bemutatkozás, Helyszínlátogatás, Ajánlat"},{l:"Elem: Déméter profil",d:"Demeter_Bemutatkozo.docx — Ki vagyunk, mit csinálunk"},{l:"Telepítés",d:"Adománygyűjtés csapatunk — Publikálva ✓"}];
+  const go=()=>{setLa(true);[1,2,3,4].forEach((w,i)=>setTimeout(()=>setWk(w),600+i*800));};
+  const ana=[{w:"1. hét",s:48,o:31,r:8,m:2},{w:"2. hét",s:52,o:38,r:12,m:5},{w:"3. hét",s:0,o:0,r:15,m:4},{w:"4. hét",s:0,o:0,r:9,m:7}];
+  return(<div style={{display:"flex",height:"100%",overflow:"auto"}}><div style={{flex:1,padding:"1.5rem 2rem",overflow:"auto"}}><div style={{maxWidth:580}}>
+    <div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".75rem"}}>7b. fejezet — Céges Outreach</div>
+    <h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.1rem,2vw,1.4rem)",color:"#2D2A26",marginBottom:".35rem",fontWeight:400}}>Támogatói <em style={{color:"#5B7553"}}>kapcsolatépítésünk</em> automatizálva</h2>
+    <div style={{display:"flex",flexDirection:"column",gap:".35rem",marginTop:"1rem"}}>{steps.map((s,i)=>(<div key={i} onClick={()=>setSt(Math.max(st,i+1))} style={{display:"flex",alignItems:"flex-start",gap:".6rem",padding:".6rem .75rem",borderRadius:8,cursor:"pointer",background:i<st?"#fff":i===st?"#F7F5F2":"#FAFAF9",border:i<st?"1px solid #5B755340":i===st?"1px solid #C47D5A40":"1px solid #E8E4DF",opacity:i<=st?1:.45,transition:"all .3s ease"}}><div style={{width:20,height:20,borderRadius:"50%",flexShrink:0,background:i<st?"#5B7553":i===st?"#C47D5A":"#E8E4DF",color:i<=st?"#fff":"#A09890",display:"flex",alignItems:"center",justifyContent:"center",fontSize:".6rem",fontWeight:700}}>{i<st?"✓":i+1}</div><div><div style={{fontSize:".73rem",fontWeight:600,color:"#2D2A26"}}>{s.l}</div>{i<=st&&<div style={{fontSize:".68rem",color:"#6B6560",marginTop:".1rem",lineHeight:1.5}}>{s.d}</div>}</div></div>))}</div>
+    {st===0&&<p style={{fontSize:".68rem",color:"#A09890",marginTop:".6rem"}}>Kattints →</p>}
+    {st>=8&&!la&&<button onClick={go} style={{marginTop:"1rem",padding:".65rem 1.4rem",borderRadius:10,border:"none",cursor:"pointer",background:"linear-gradient(135deg,#C47D5A,#D4956E)",color:"#fff",fontSize:".8rem",fontWeight:600,boxShadow:"0 4px 16px rgba(196,125,90,.3)"}}>📧 E-mail MCP + kampány indítás</button>}
+  </div></div>
+  <div style={{width:360,minWidth:300,background:"#F7F5F2",borderLeft:"1px solid #E8E4DF",padding:"1.25rem",display:"flex",flexDirection:"column",justifyContent:"center",overflow:"auto"}}>
+    {!la?<div style={{background:"#fff",borderRadius:14,border:"1px solid #E8E4DF",padding:"1.25rem",boxShadow:"0 4px 20px rgba(0,0,0,.06)",opacity:st>=8?1:.4,transition:"opacity .5s ease"}}><div style={{textAlign:"center",marginBottom:".85rem"}}><div style={{fontSize:"2rem",marginBottom:".4rem"}}>🏢</div><div style={{fontFamily:"'Fraunces',serif",fontSize:"1rem",color:"#2D2A26",fontWeight:600}}>Céges Outreach</div><div style={{fontSize:".65rem",color:"#C47D5A",marginTop:".2rem"}}>Plugin — Adománygyűjtés csapatunknak</div></div><div style={{fontSize:".72rem",color:"#6B6560",lineHeight:1.6,textAlign:"center",marginBottom:".85rem"}}>CSR-aktív vállalatokat azonosít, személyre szabott e-mail sorozatokat generál.</div><div style={{display:"flex",gap:".3rem",justifyContent:"center",flexWrap:"wrap"}}>{["Céges DB","CSR","Déméter","E-mail"].map(t=>(<span key={t} style={{padding:".15rem .45rem",borderRadius:100,fontSize:".6rem",background:"#FFF0E5",color:"#C47D5A"}}>{t}</span>))}</div></div>
+    :<div style={{animation:"fadeSlideUp .5s ease"}}><div style={{textAlign:"center",marginBottom:"1rem"}}><div style={{fontSize:".65rem",fontWeight:600,color:"#C47D5A",textTransform:"uppercase",letterSpacing:".1em"}}>Kampány — 4 hét</div></div>{ana.map((a,i)=>(<div key={a.w} style={{background:"#fff",borderRadius:10,border:"1px solid #E8E4DF",padding:".75rem",marginBottom:".5rem",opacity:wk>=i+1?1:.2,transform:wk>=i+1?"translateX(0)":"translateX(15px)",transition:"all .5s ease"}}><div style={{fontSize:".72rem",fontWeight:700,color:"#2D2A26",marginBottom:".4rem"}}>{a.w}</div><div style={{display:"flex",gap:".4rem"}}>{[{l:"Küldve",v:a.s,c:"#6B6560"},{l:"Megnyitva",v:a.o,c:"#C47D5A"},{l:"Válasz",v:a.r,c:"#4A7B8C"},{l:"Találkozó",v:a.m,c:"#5B7553"}].filter(m=>m.v>0).map(m=>(<div key={m.l} style={{flex:1,textAlign:"center",background:"#F7F5F2",borderRadius:6,padding:".35rem"}}><div style={{fontSize:"1rem",fontWeight:700,color:m.c}}>{m.v}</div><div style={{fontSize:".55rem",color:"#A09890"}}>{m.l}</div></div>))}</div></div>))}
+      {wk>=4&&<><div style={{marginTop:".5rem",background:"linear-gradient(135deg,#E8EDE5,#F0EBE5)",borderRadius:10,padding:".85rem",textAlign:"center",animation:"fadeSlideUp .4s ease"}}><div style={{fontSize:"1.3rem",fontWeight:700,color:"#5B7553",fontFamily:"'Fraunces',serif"}}>18 találkozó</div><div style={{fontSize:".72rem",color:"#5B7553"}}>4 hét, automatizált outreach</div><div style={{fontSize:".65rem",color:"#8B7355",marginTop:".3rem"}}>7 cég partneri ajánlatot kért</div></div>
+        <div style={{marginTop:".5rem",background:"#FFF0E5",borderRadius:8,padding:".6rem",textAlign:"center",fontSize:".68rem",color:"#C47D5A",lineHeight:1.5,border:"1px dashed #C47D5A40"}}>
+          <strong>Megjegyzés:</strong> Az automatikus e-mail kiküldés MCP-n keresztül még nem elérhető — hamarosan.
+          A kampány-analitika szintén fejlesztés alatt.
+        </div>
+      </>}
+    </div>}
+  </div></div>);
+}
+
+// ═══ CH8: SEATS ═══
+function SeatsSlide({active}){const[s,setS]=React.useState(false);React.useEffect(()=>{if(active)setTimeout(()=>setS(true),300);else setS(false);},[active]);
+  return(<div style={{display:"flex",flexDirection:"column",height:"100%",padding:"1.5rem 2rem",alignItems:"center",justifyContent:"center",overflow:"auto"}}><div style={{maxWidth:740,width:"100%",opacity:s?1:0,transform:s?"translateY(0)":"translateY(30px)",transition:"all .6s ease"}}>
+    <div style={{textAlign:"center",marginBottom:"1.5rem"}}><div style={{fontSize:".65rem",letterSpacing:".15em",textTransform:"uppercase",color:"#C47D5A",marginBottom:".5rem"}}>8. fejezet — Székek + Adatvédelem</div><h2 style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.2rem,2.5vw,1.6rem)",color:"#2D2A26",fontWeight:400}}>Egyszerű székek. <em style={{color:"#5B7553"}}>Alapértelmezetten privát.</em></h2></div>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1.25rem",marginBottom:"1.5rem"}}>
+      <div style={{background:"#fff",borderRadius:16,border:"2.5px solid #5B7553",padding:"1.25rem",boxShadow:"0 4px 20px rgba(91,117,83,.12)",position:"relative"}}><div style={{position:"absolute",top:-10,right:"1rem",background:"#5B7553",color:"#fff",padding:".2rem .75rem",borderRadius:100,fontSize:".65rem",fontWeight:700}}>← Ez a mi csomagunk</div><div style={{display:"inline-block",padding:".25rem .7rem",borderRadius:100,background:"#E8EDE5",color:"#5B7553",fontSize:".68rem",fontWeight:600,marginBottom:".6rem"}}>Alapcsomag</div><div style={{fontFamily:"'Fraunces',serif",fontSize:"1.1rem",color:"#2D2A26",marginBottom:".6rem"}}>Standard szék</div>{["Teljes Claude hozzáférés","Projektek és elkészült anyagok","Csatlakozók (Connectors)","Cowork","Vállalati keresés","Skillek és Pluginek"].map(f=>(<div key={f} style={{fontSize:".78rem",color:"#4A4540",display:"flex",alignItems:"center",gap:".4rem",marginBottom:".3rem"}}><span style={{color:"#5B7553"}}>✓</span> {f}</div>))}</div>
+      <div style={{background:"#fff",borderRadius:16,border:"1px solid #E8E4DF",padding:"1.25rem"}}><div style={{display:"inline-block",padding:".25rem .7rem",borderRadius:100,background:"#FFF0E5",color:"#C47D5A",fontSize:".68rem",fontWeight:600,marginBottom:".6rem"}}>Bővítmény</div><div style={{fontFamily:"'Fraunces',serif",fontSize:"1.1rem",color:"#2D2A26",marginBottom:".6rem"}}>Premium szék</div>{["Minden, ami a Standard-ban","Magasabb használati korlátok","Kibővített kontextus ablak","Claude Code (fejlesztőknek)"].map(f=>(<div key={f} style={{fontSize:".78rem",color:"#4A4540",display:"flex",alignItems:"center",gap:".4rem",marginBottom:".3rem"}}><span style={{color:"#C47D5A"}}>✓</span> {f}</div>))}</div>
+    </div>
+    <div style={{background:"linear-gradient(135deg,#F7F5F2,#EDE9E4)",borderRadius:14,padding:"1.25rem",display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"1.25rem"}}>{[{i:"🔒",t:"Alapból privát",d:"Beszélgetéseinket sem csapattársak, sem adminok nem látják."},{i:"👥",t:"Megosztás, ha akarjuk",d:"Projektjeinket megoszthatjuk. Mi döntjük el."},{i:"🛡",t:"Nem tanítja a modellt",d:"Team csomagon adataink nem kerülnek tanítóanyagba."}].map(p=>(<div key={p.t} style={{textAlign:"center"}}><div style={{fontSize:"1.3rem",marginBottom:".4rem"}}>{p.i}</div><div style={{fontSize:".8rem",fontWeight:700,color:"#2D2A26",marginBottom:".25rem"}}>{p.t}</div><div style={{fontSize:".72rem",color:"#6B6560",lineHeight:1.6}}>{p.d}</div></div>))}</div>
+  </div></div>);
+}
+
+// ═══ CTA ═══
+function CTASlide({active}){const[s,setS]=React.useState(false);React.useEffect(()=>{if(active)setTimeout(()=>setS(true),300);else setS(false);},[active]);
+  const tasks=[{d:"Adománygyűjtés",t:"Kutassuk ki az 5 legígéretesebb alapítványt és készítsünk prospektust.",c:"#5B7553",bg:"#E8EDE5"},{d:"Kommunikáció",t:"Készítsünk havi social media tervet a programfrissítéseink alapján.",c:"#C47D5A",bg:"#FFF0E5"},{d:"Programok",t:"Elemezzük a Q3-as adatainkat és készítsünk egyoldalas összefoglalót.",c:"#4A7B8C",bg:"#E5EEF0"},{d:"Működtetés",t:"Nézzük át a kézikönyvünket, jelöljük meg a 2+ éve nem frissítetteket.",c:"#8B7355",bg:"#F0EBE5"},{d:"Kutatás",t:"Foglaljuk össze a modellek friss kutatásait és emeljünk ki 3 tanulságot.",c:"#7B68EE",bg:"#F0EDF8"},{d:"Vezető",t:"Készítsünk briefinget a kuratóriumi ülésünkre.",c:"#2D8CFF",bg:"#E5F0FA"}];
+  return(<div style={{display:"flex",flexDirection:"column",height:"100%",padding:"1.5rem 2rem",alignItems:"center",overflow:"auto"}}><div style={{maxWidth:750,width:"100%",textAlign:"center",opacity:s?1:0,transform:s?"translateY(0)":"translateY(30px)",transition:"all .8s cubic-bezier(.22,1,.36,1)"}}>
+    <div style={{fontFamily:"'Fraunces',serif",fontSize:"clamp(1.5rem,4vw,2.4rem)",color:"#2D2A26",lineHeight:1.15,marginBottom:".6rem",fontWeight:300}}>Egy eszköz, ami tiszteli az intelligenciánkat és <em style={{fontStyle:"italic",color:"#5B7553",fontWeight:500}}>megsokszorozza a hatásunkat</em></div>
+    <p style={{fontSize:".88rem",color:"#6B6560",lineHeight:1.7,marginBottom:"2rem",maxWidth:550,margin:"0 auto 2rem"}}>Kezdjünk ma. Válasszunk egy feladatot és próbáljuk ki.</p>
+    <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:".6rem",textAlign:"left"}}>{tasks.map((x,i)=>(<div key={x.d} style={{background:"#fff",borderRadius:12,border:"1px solid #E8E4DF",padding:".85rem 1rem",cursor:"pointer",opacity:s?1:0,transform:s?"translateY(0)":"translateY(15px)",transition:`all .5s ease ${.3+i*.08}s`}} onMouseEnter={e=>{e.currentTarget.style.borderColor=x.c+"60";}} onMouseLeave={e=>{e.currentTarget.style.borderColor="#E8E4DF";}}>
+      <div style={{display:"inline-block",padding:".15rem .55rem",borderRadius:100,background:x.bg,color:x.c,fontSize:".62rem",fontWeight:600,marginBottom:".4rem"}}>{x.d}</div><div style={{fontSize:".78rem",color:"#3D3A36",lineHeight:1.6,fontStyle:"italic"}}>{x.t}</div>
+    </div>))}</div>
+    <div style={{marginTop:"1.5rem",padding:".85rem",borderRadius:12,background:"linear-gradient(135deg,#5B7553,#7A9972)",color:"#fff",fontSize:".8rem",fontWeight:500,opacity:s?1:0,transition:"opacity .6s ease 1s"}}>Részletek: <strong>support.claude.com</strong></div>
+  </div></div>);
+}
+
+// ═══ MAIN ═══
+const SLIDES=[WelcomeSlide,ChatSlide,ArtifactsSlide,CoworkSlide,ConnSlide,SearchSlide,TeamsSlide,PluginsSlide,OutreachSlide,SeatsSlide,CTASlide];
+
+function App(){
+  const[ch,setCh]=React.useState(0);const[tr,setTr]=React.useState(false);
+  const goTo=React.useCallback((i)=>{if(i===ch||tr||i<0||i>=CHAPTERS.length)return;setTr(true);setTimeout(()=>{setCh(i);setTimeout(()=>setTr(false),50);},300);},[ch,tr]);
+  React.useEffect(()=>{const h=e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown")goTo(ch+1);if(e.key==="ArrowLeft"||e.key==="ArrowUp")goTo(ch-1);};window.addEventListener("keydown",h);return()=>window.removeEventListener("keydown",h);},[ch,goTo]);
+  const Sl=SLIDES[ch];
+  return(<div style={{width:"100vw",height:"100vh",display:"flex",fontFamily:"'DM Sans',sans-serif",background:"#FAF6F1",overflow:"hidden"}}>
+    <style>{`@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');*{margin:0;padding:0;box-sizing:border-box;}@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}@keyframes fadeSlideUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#D4CFC8;border-radius:4px}`}</style>
+    <div style={{width:52,minWidth:52,background:"#F0EBE5",borderRight:"1px solid #E8E4DF",display:"flex",flexDirection:"column",alignItems:"center",paddingTop:"1rem",gap:".25rem"}}>
+      {CHAPTERS.map((c,i)=>(<button key={c.id} onClick={()=>goTo(i)} title={c.title} style={{width:34,height:34,borderRadius:8,border:"none",cursor:"pointer",background:i===ch?"#fff":"transparent",boxShadow:i===ch?"0 2px 8px rgba(0,0,0,.08)":"none",fontSize:".85rem",display:"flex",alignItems:"center",justifyContent:"center",transition:"all .25s ease",opacity:i===ch?1:.45}} onMouseEnter={e=>{if(i!==ch)e.target.style.opacity=".75";}} onMouseLeave={e=>{if(i!==ch)e.target.style.opacity=".45";}}>{c.icon}</button>))}
+      <div style={{flex:1}}/><div style={{fontSize:".55rem",color:"#A09890",marginBottom:".75rem",writingMode:"vertical-rl",transform:"rotate(180deg)"}}>{ch+1}/{CHAPTERS.length}</div>
+    </div>
+    <div style={{flex:1,position:"relative",overflow:"hidden"}}><div style={{position:"absolute",inset:0,opacity:tr?0:1,transform:tr?"translateY(8px)":"translateY(0)",transition:"all .3s ease"}}><Sl active={!tr}/></div></div>
+    <div style={{position:"fixed",bottom:"1rem",right:"1.25rem",display:"flex",gap:".4rem",zIndex:10}}>
+      <button onClick={()=>goTo(ch-1)} disabled={ch===0} style={{width:34,height:34,borderRadius:"50%",border:"1px solid #E8E4DF",background:"#fff",cursor:ch===0?"default":"pointer",opacity:ch===0?.3:.8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:".8rem",color:"#4A4540"}}>←</button>
+      <button onClick={()=>goTo(ch+1)} disabled={ch===CHAPTERS.length-1} style={{width:34,height:34,borderRadius:"50%",border:"none",background:ch===CHAPTERS.length-1?"#E8E4DF":"#5B7553",color:ch===CHAPTERS.length-1?"#A09890":"#fff",cursor:ch===CHAPTERS.length-1?"default":"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:".8rem"}}>→</button>
+    </div>
+  </div>);
+}
+
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
